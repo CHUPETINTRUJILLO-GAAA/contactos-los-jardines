@@ -1,0 +1,287 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Los Jardines</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET Y TIPOGRAFÍA GENERAL --- */
+        * { 
+            margin: 0; 
+            padding: 0; 
+            box-sizing: border-box; 
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif; /* Letra principal para todo el cuerpo */
+            color: #333;
+        }
+
+        h1, h2, h3, h4, .nav-links a {
+            font-family: 'Montserrat', sans-serif; /* Letra para títulos y navegación */
+            font-weight: 700;
+        }
+
+        /* --- REDES SOCIALES LATERALES --- */
+        .social-sidebar {
+            position: fixed;
+            left: 0;
+            top: 30%;
+            display: flex;
+            flex-direction: column;
+            z-index: 9999;
+        }
+        .social-sidebar a {
+            width: 45px; height: 45px; 
+            display: flex; align-items: center; justify-content: center;
+            color: white; text-decoration: none; font-size: 20px;
+            transition: 0.3s;
+        }
+        .social-sidebar a:hover { width: 60px; padding-left: 10px; }
+        .facebook-side { background: #3b5998; }
+        .instagram-side { background: #e1306c; }
+        .youtube-side { background: #ff0000; }
+
+        /* --- NAVEGACIÓN --- */
+        nav {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 15px 50px;
+            background-color: #155a2a;
+            border-bottom: 3px solid #0d3d1c;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-links { list-style: none; display: flex; gap: 30px; align-items: center; }
+        .nav-links a { 
+            text-decoration: none; 
+            color: #ffffff; 
+            font-size: 13px; 
+            text-transform: uppercase; 
+            letter-spacing: 1px; /* Espaciado entre letras para verse más pro */
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: #bdf7cd; }
+        .nav-links a.active { border-bottom: 2px solid #ffffff; padding-bottom: 5px; }
+        .logo-img { height: 75px; background: white; border-radius: 50%; padding: 5px; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+
+        /* --- SECCIÓN HERO --- */
+        .hero-contacto {
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), 
+                        url('http://127.0.0.1:5500/Web_Los_Jardines/img/fondo-restaurante.jpg') no-repeat center center/cover;
+            background-attachment: fixed;
+            padding: 120px 0;
+            display: flex;
+            justify-content: center;
+        }
+        .cintillo-oscuro { background-color: rgba(21, 90, 42, 0.9); width: 100%; padding: 50px 20px; }
+        .cintillo-oscuro h2 { 
+            color: #ffffff; 
+            font-size: 26px; 
+            font-style: italic; 
+            font-weight: 400; /* Letra cursiva pero elegante */
+            max-width: 850px; 
+            margin: 0 auto; 
+            line-height: 1.5;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        /* --- CUERPO --- */
+        .seccion-contacto { padding: 80px 10%; background-color: #f9f9f9; }
+        .grid-contacto { display: grid; grid-template-columns: 1fr 1.2fr 1.5fr; gap: 40px; }
+        
+        .info-col h4 { font-size: 14px; color: #155a2a; margin-bottom: 8px; letter-spacing: 1px; }
+        .info-col p { font-size: 15px; color: #555; margin-bottom: 25px; line-height: 1.6; }
+        
+        .info-item { display: flex; gap: 15px; margin-bottom: 30px; }
+        .info-item i { color: #155a2a; font-size: 22px; }
+
+        .form-col h3 { font-size: 20px; color: #155a2a; margin-bottom: 25px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 8px; color: #444; }
+        .form-group input, .form-group textarea { 
+            width: 100%; padding: 12px; border: 1px solid #ddd; 
+            font-family: 'Open Sans', sans-serif; border-radius: 5px; outline: none;
+        }
+        .form-group input:focus { border-color: #155a2a; box-shadow: 0 0 5px rgba(21,90,42,0.2); }
+
+        .btn-enviar { 
+            background: #155a2a; color: white; border: none; 
+            padding: 15px 35px; cursor: pointer; font-weight: 700; 
+            font-family: 'Montserrat', sans-serif; border-radius: 5px;
+            transition: 0.3s; width: 100%;
+        }
+        .btn-enviar:hover { background: #0d3d1c; transform: translateY(-2px); }
+
+        .mapa-col iframe { width: 100%; height: 480px; border: 0; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        /* --- FOOTER --- */
+        .seccion-footer {
+            background-color: #30c65d;
+            color: #ffffff;
+            padding: 70px 0 30px;
+        }
+        .contenedor-footer { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .row-footer { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; }
+        
+        .columna-footer h3 {
+            font-size: 18px;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+        }
+        /* Línea decorativa bajo títulos del footer */
+        .columna-footer h3::after {
+            content: ''; width: 40px; height: 3px; background: white;
+            position: absolute; bottom: -8px; left: 0;
+        }
+
+        .columna-footer p, .columna-footer li { font-size: 14px; line-height: 1.8; margin-bottom: 12px; list-style: none; }
+        .logo-footer { max-width: 120px; background: white; border-radius: 50%; padding: 10px; margin-bottom: 20px; }
+        .redes-footer { display: flex; gap: 20px; padding: 0; }
+        .redes-footer i { font-size: 26px; color: white; transition: 0.3s; }
+        .redes-footer i:hover { transform: translateY(-5px); color: #083d17; }
+        
+        .barra-footer {
+            text-align: center; margin-top: 60px; padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            font-size: 14px; font-weight: 600; color: #083d17;
+        }
+
+        /* --- WHATSAPP --- */
+        .whatsapp-float { 
+            position: fixed; right: 25px; bottom: 25px; background: #25d366; 
+            color: white; width: 65px; height: 65px; border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; 
+            font-size: 35px; z-index: 2000; box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        @media (max-width: 1024px) {
+            .row-footer { grid-template-columns: repeat(2, 1fr); }
+            .grid-contacto { grid-template-columns: 1fr; }
+            nav { flex-direction: column; padding: 20px; }
+            .nav-links { margin-top: 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="social-sidebar">
+        <a href="#" class="facebook-side"><i class="fa-brands fa-facebook-f"></i></a>
+        <a href="#" class="instagram-side"><i class="fa-brands fa-instagram"></i></a>
+        <a href="#" class="youtube-side"><i class="fa-brands fa-youtube"></i></a>
+    </div>
+
+    <nav>
+        <ul class="nav-links">
+            <li><a href="#">Inicio</a></li>
+            <li><a href="#">Nosotros</a></li>
+            <li><a href="#">Productos</a></li>
+        </ul>
+        <div class="logo">
+            <img src="http://127.0.0.1:5500/Web_Los_Jardines/img/LogoPagina.jpg" class="logo-img">
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Procesos</a></li>
+            <li><a href="#" class="active">Contáctanos</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero-contacto">
+        <div class="cintillo-oscuro">
+            <h2>“Contáctese con nosotros por Whatsapp, llamada telefónica o correo electrónico y le atendemos lo más pronto posible.”</h2>
+        </div>
+    </section>
+
+    <section class="seccion-contacto">
+        <div class="grid-contacto">
+            <div class="info-col">
+                <div class="info-item">
+                    <i class="fa-solid fa-location-dot"></i>
+                    <div><h4>DIRECCIÓN</h4><p>Jr. Manuel Escorza #19, El Tambo - Huancayo</p></div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-mobile-screen-button"></i>
+                    <div><h4>CELULAR</h4><p>982 653 896 / 902 252 760</p></div>
+                </div>
+                <div class="info-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <div><h4>E-MAIL</h4><p>sabor.losjardines@gmail.com</p></div>
+                </div>
+            </div>
+
+            <div class="form-col">
+                <h3>Haganos unas preguntas ¿Tienes curiosidad por algo ? 
+                    Preguntenos cualquier cosa.
+                </h3>
+                <form>
+                    <div class="form-group">
+                        <label>Nombre completo *</label>
+                        <input type="text" placeholder="Escribe tu nombre" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Correo electrónico *</label>
+                        <input type="email" placeholder="ejemplo@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Tu mensaje *</label>
+                        <textarea rows="4" placeholder="¿En qué podemos ayudarte?" required></textarea>
+                    </div>
+                    <button type="submit" class="btn-enviar">ENVIAR MENSAJE</button>
+                </form>
+            </div>
+
+            <div class="mapa-col">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d15604.536971556396!2d-75.2104523!3d-12.068306!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e0!3m2!1ses!2spe!4v1710000000000"></iframe>
+            </div>
+        </div>
+    </section>
+
+    <footer class="seccion-footer">
+        <div class="contenedor-footer">
+            <div class="row-footer">
+                <div class="columna-footer">
+                    <img src="http://127.0.0.1:5500/Web_Los_Jardines/img/LogoPagina.jpg" class="logo-footer">
+                    <p>El sabor auténtico de Huancayo en cada plato. Desayunos, almuerzos y el mejor Fast Food.</p>
+                </div>
+                <div class="columna-footer">
+                    <h3>Contáctanos</h3>
+                    <ul>
+                        <li><i class="fa-solid fa-location-dot"></i> Jr. Manuel Escorza #19, El Tambo.</li>
+                        <li><i class="fa-solid fa-phone"></i> 999 618 141</li>
+                        <li><i class="fa-solid fa-mobile-screen"></i> 903 399 688</li>
+                    </ul>
+                </div>
+                <div class="columna-footer">
+                    <h3>Nuestro Horario</h3>
+                    <ul>
+                        <li><i class="fa-regular fa-clock"></i> Lun-Vie: 7:00 am - 4:00 pm</li>
+                        <li><i class="fa-regular fa-clock"></i> Sáb-Dom: 8:00 am - 5:00 pm</li>
+                    </ul>
+                </div>
+                <div class="columna-footer">
+                    <h3>Redes Sociales</h3>
+                    <ul class="redes-footer">
+                        <li><a href="#"><i class="fa-brands fa-facebook"></i></a></li>
+                        <li><a href="#"><i class="fa-brands fa-instagram"></i></a></li>
+                        <li><a href="#"><i class="fa-brands fa-youtube"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="barra-footer">© Derechos Reservados - 2026 LOS JARDINES RESTAURANT</div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/51982653896" class="whatsapp-float" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+
+</body>
+</html>
